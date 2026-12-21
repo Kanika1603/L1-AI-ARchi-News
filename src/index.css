@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   MyNews — Latest News Section Styles
+   Color Palette: Pure White (#ffffff) background with Deep Red (#8b1a1a) accents
+   Fonts: Playfair Display (headlines) + Plus Jakarta Sans (body & metadata)
+   ========================================================================== */
+
+:root {
+  --mynews-red: #8b1a1a;
+  --mynews-red-dark: #6e1414;
+  --mynews-bg: #ffffff;
+  --mynews-ink: #1c1917;
+  --mynews-body: #44403c;
+  --mynews-muted: #6b7280;
+  --mynews-divider: #e7e5e4;
+  --mynews-card-rule: #f1efec;
+  --mynews-font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --mynews-font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+/* Base page styling */
+html,
+body {
+  background-color: var(--mynews-bg);
+  color: var(--mynews-ink);
+  font-family: var(--mynews-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Outer section wrapper with balanced vertical spacing */
+.latest-news-section {
+  background-color: var(--mynews-bg);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 4rem 0;
+}
+
+/* Comfortable editorial reading width on large desktops */
+.latest-news-container {
+  max-width: 1180px;
+}
+
+/* Section heading with a subtle full-width rule and deep red underline bar */
+.section-header {
+  border-bottom: 1px solid var(--mynews-divider);
+  padding-bottom: 1rem;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+
+.section-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 64px;
+  height: 3px;
+  background-color: var(--mynews-red);
+}
+
+.section-heading {
+  font-family: var(--mynews-font-display);
+  font-size: clamp(2rem, 3.2vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--mynews-ink);
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* Bootstrap card customization: white surface, rounded corners, subtle shadow */
+.news-card {
+  background-color: var(--mynews-bg);
+  border: none;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow:
+    0 4px 20px rgba(28, 25, 23, 0.06),
+    0 1px 3px rgba(28, 25, 23, 0.04);
+  transition:
+    transform 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.news-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 14px 32px rgba(28, 25, 23, 0.1),
+    0 2px 8px rgba(139, 26, 26, 0.07);
+}
+
+/* Consistent 4:3 image frame across all three cards */
+.news-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background-color: #f5f5f4;
+}
+
+.news-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.news-card:hover .news-card-img {
+  transform: scale(1.03);
+}
+
+/* Graceful styled fallback if an image ever fails to load */
+.news-card-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--mynews-red);
+  background: linear-gradient(135deg, #f9f6f6 0%, #f1eceb 100%);
+}
+
+/* Card content spacing (outer padding >= inner spacing) */
+.news-card-body {
+  padding: 1.5rem;
+  gap: 0.75rem;
+}
+
+/* Unboxed category text styled in deep red */
+.news-category {
+  font-family: var(--mynews-font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--mynews-red);
+  margin: 0;
+}
+
+/* Editorial serif headline */
+.news-headline {
+  font-family: var(--mynews-font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--mynews-ink);
+  margin: 0;
+  text-wrap: balance;
+}
+
+/* Short 2-3 sentence summary */
+.news-description {
+  font-family: var(--mynews-font-body);
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--mynews-body);
+  margin: 0;
+}
+
+/* Publication date pinned to the bottom edge for uniform card alignment */
+.news-date-row {
+  padding-top: 1rem;
+  margin-top: auto;
+  border-top: 1px solid var(--mynews-card-rule);
+}
+
+.news-date {
+  font-family: var(--mynews-font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--mynews-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .news-card,
+  .news-card-img {
+    transition: none;
+  }
+
+  .news-card:hover {
+    transform: none;
+  }
+
+  .news-card:hover .news-card-img {
+    transform: none;
+  }
+}
+
+/* Slightly tighter padding on small mobile viewports */
+@media (max-width: 575.98px) {
+  .latest-news-section {
+    padding: 2.5rem 0;
+    align-items: flex-start;
+  }
+
+  .section-header {
+    margin-bottom: 1.75rem;
+  }
+
+  .news-card-body {
+    padding: 1.25rem;
+  }
+
+  .news-headline {
+    font-size: 1.25rem;
+  }
+}

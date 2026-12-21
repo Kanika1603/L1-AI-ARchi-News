@@ -1,0 +1,6 @@
+{
+  "name": "MyNews — Latest News",
+  "description": "A clean, responsive three-column Latest News section for MyNews built with Bootstrap 5, featuring three curated sample stories in Technology, Environment, and Science.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
