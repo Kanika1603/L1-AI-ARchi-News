@@ -6,6 +6,11 @@
 import { useState } from 'react';
 import { Newspaper } from 'lucide-react';
 
+// ES imports ensure Vite bundles images with relative paths for GitHub Pages subpaths
+import aiEducationImg from './assets/images/ai_education_classroom_1797896632635.jpg';
+import greenEnergyImg from './assets/images/green_energy_landscape_1797896633503.jpg';
+import spaceExplorationImg from './assets/images/space_exploration_observatory_1797896632301.jpg';
+
 // Static shape for each sample news story
 interface NewsStory {
   id: number;
@@ -28,7 +33,7 @@ const NEWS_STORIES: NewsStory[] = [
       'Schools and universities are adopting adaptive learning tools that tailor lessons to each student’s pace and strengths. Educators report that these systems free up valuable classroom time for deeper discussion, mentorship, and creative problem-solving.',
     dateLabel: 'December 18, 2026',
     isoDate: '2026-12-18',
-    imageSrc: '/src/assets/images/ai_education_classroom_1797896632635.jpg',
+    imageSrc: aiEducationImg,
     imageAlt:
       'University students and an instructor collaborating with tablets inside a sunlit modern library classroom.',
   },
@@ -40,7 +45,7 @@ const NEWS_STORIES: NewsStory[] = [
       'Renewable energy capacity reached new milestones this year as coastal wind farms and utility-scale solar arrays expanded across multiple continents. Falling installation costs and stronger grid storage solutions are accelerating the shift away from fossil fuels.',
     dateLabel: 'December 15, 2026',
     isoDate: '2026-12-15',
-    imageSrc: '/src/assets/images/green_energy_landscape_1797896633503.jpg',
+    imageSrc: greenEnergyImg,
     imageAlt:
       'White wind turbines and rows of solar panels across green coastal hills at golden hour.',
   },
@@ -52,7 +57,7 @@ const NEWS_STORIES: NewsStory[] = [
       'Next-generation deep-space observatories are returning sharper images of distant galaxies and planetary atmospheres than ever before. Astronomers say the incoming data is refining our understanding of how stars, worlds, and life-supporting chemistry emerge.',
     dateLabel: 'December 12, 2026',
     isoDate: '2026-12-12',
-    imageSrc: '/src/assets/images/space_exploration_observatory_1797896632301.jpg',
+    imageSrc: spaceExplorationImg,
     imageAlt:
       'A next-generation deep-space telescope with gold thermal shielding inside an aerospace cleanroom hall.',
   },
